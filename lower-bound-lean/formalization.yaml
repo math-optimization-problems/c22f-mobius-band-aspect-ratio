@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ruled Paper Mobius Band Aspect Ratio > sqrt(3) (Conditional Lower Bound for C_22f)"
+  description: >-
+    Lean 4.36.0 formalization of the core argument of Schwartz (Annals of
+    Mathematics 201, 2025), taking the bend structure as a hypothesis: every
+    embedded flat ruled paper Mobius band in R^3 has aspect ratio strictly greater
+    than sqrt(3), and hence sqrt(3) <= C_22f whenever the knotted-boundary class
+    is nonempty (nonemptiness is not proved here). Formalizes the existing
+    catalog bound sqrt(3)* without improving it; a stronger unrefereed bound
+    103/50 = 2.060* is recorded in teorth/optimizationproblems (constants/22f.md).
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.DG"
+  msc2020:
+    - "53A05"
+    - "52A40"
+
+sources:
+  - title: "The optimal paper Moebius band"
+    authors:
+      - "Richard Evan Schwartz"
+    id: "doi:10.4007/annals.2025.201.1.5"
+    type: "paper"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Annals of Mathematics 201 (2025), 291-305 (arXiv:2308.12641). Formalizes the core T-pattern winding-number parity argument and trapezoid boundary-arc inequality yielding lambda > sqrt(3), taking the bend structure as a hypothesis."
+  - title: "Shortest knotted paper Mobius band: proof notes and verification programs"
+    authors:
+      - "Andrew Adams Schoen"
+    id: "https://github.com/andrewaschoen/optimization-constants-certificates/tree/917ca595a831d340be58dbabdc8822931bb92750/22f"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed computer-assisted lower bound 103/50 = 2.060* on teorth/optimizationproblems constant 22f, stronger than sqrt(3)."
+  - title: "Optimization Problems: Constant 22f (Shortest paper Mobius band with knotted boundary)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/22f.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/22f.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Catalogs C_22f, listing [S2025-22f] (sqrt(3)*) and [Sch2026-22f] (103/50 = 2.060*) as lower bounds."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formal proof of PaperMobiusC22f.c22f_lower_bound in Lean 4.36.0 and
+    Mathlib v4.36.0. Solution.lean and its dependencies contain zero sorry and
+    zero native_decide (Challenge.lean retains one placeholder sorry for
+    Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "PaperMobiusC22f.c22f_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Lean 4.36.0 formalization of Schwartz's T-pattern winding-number parity
+        argument and trapezoid Euclidean distance inequality was written and
+        checked with automated proof assistance.
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+alignment:
+  mode: "full"
+  namespace: "PaperMobiusC22f"
+  statements:
+    - source: "Schwartz (2025) lower bound lambda > sqrt(3) for embedded ruled paper Mobius bands (conditional lower bound for constant 22f)"
+      lean: "PaperMobiusC22f.c22f_lower_bound"
+      module: "Solution"
+      status: "proved"
+
+fidelity:
+  divergences:
+    - >-
+      Following Schwartz (Annals of Mathematics 201, 2025, Section 2.1),
+      IsRuledPaperMobiusBand takes the continuous bend-foliation characterization
+      of a flat embedded paper Mobius band directly (short, injective on M_lam,
+      and foliated by disjoint straight bends mapped isometrically to R^3),
+      rather than deriving existence of the bend foliation from C^infinity
+      zero-Gaussian-curvature differential geometry (Hartman-Nirenberg / Massey).
+    - >-
+      The bound sqrt(3) < lam is proved for every embedded ruled paper Mobius
+      band (whether or not its boundary is knotted); no concrete instance of
+      IsRuledPaperMobiusBand is constructed here. Because establishing
+      nonemptiness of the knotted-boundary subset requires proving nontrivial
+      knot type in R^3, the infimum comparison sqrt(3) <= c22f is stated
+      conditionally on nonemptiness of the admissible set alongside the
+      pointwise lower bound on all admissible bands. HasKnottedBoundary rules
+      out homeomorphisms of R^3 mapping the boundary to a circle, so mirror
+      images are treated as the same knot type.
